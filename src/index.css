@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-ink text-zinc-300 font-sans antialiased; }
+h1, h2, h3 { @apply font-display text-white; }
+:focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; border-radius: 6px; }
+::selection { background: rgba(139, 92, 246, .4); }
+
+/* Solar System canvas: tallest viewport so mobile browser toolbars never resize it */
+.space-canvas { height: 100vh; height: 100lvh; }
+
+/* Skills orbit: ring turns slowly, each tool counter-rotates so it stays upright */
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+.orbit-ring { animation: orbit-spin 120s linear infinite; }
+.orbit-node { animation: orbit-spin 120s linear infinite reverse; }
+.orbit-wrap:hover .orbit-ring, .orbit-wrap:hover .orbit-node { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring, .orbit-node { animation: none !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
+
+/* ------------------------------------------------------------------
+   Readability + neon polish (layered on top of the solar-system look)
+------------------------------------------------------------------- */
+body { @apply text-zinc-100; }
+h1, h2, h3 { text-shadow: 0 1px 14px rgba(0, 0, 0, .75); }
+.text-shadow-soft { text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 2px 18px rgba(0, 0, 0, .7); }
+
+/* Keyword emphasis in About / Experience / Projects */
+.kw { font-weight: 700; color: #fff; text-shadow: 0 0 12px rgba(167, 139, 250, .55); }
+
+/* Dark glass behind long-form text so planets and the sun never fight with it */
+.glass-text {
+  background: linear-gradient(180deg, rgba(8, 8, 18, .72), rgba(8, 8, 18, .58));
+  border: 1px solid rgba(167, 139, 250, .18);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+}
+.glass-card {
+  background: rgba(12, 12, 24, .72);
+  border: 1px solid rgba(139, 92, 246, .28);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.glass-hover { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.glass-hover:hover { transform: translateY(-4px); border-color: rgba(96, 165, 250, .6); box-shadow: 0 0 22px rgba(139, 92, 246, .35), 0 12px 36px rgba(0, 0, 0, .45); }
+
+/* Skill cards: glassmorphism + neon border + smooth hover */
+.skill-card {
+  background: linear-gradient(160deg, rgba(30, 24, 60, .82), rgba(10, 10, 24, .88));
+  border: 1px solid rgba(139, 92, 246, .45);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 0 14px rgba(139, 92, 246, .22), inset 0 1px 0 rgba(255, 255, 255, .08);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.skill-card:hover, .skill-card:focus-within {
+  border-color: rgba(96, 165, 250, .85);
+  box-shadow: 0 0 26px rgba(96, 165, 250, .45), 0 0 10px rgba(139, 92, 246, .5), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.skill-icon { color: #c4b5fd; filter: drop-shadow(0 0 6px rgba(167, 139, 250, .75)); transition: color .3s ease, filter .3s ease; }
+.skill-card:hover .skill-icon, .skill-card:focus-within .skill-icon { color: #93c5fd; filter: drop-shadow(0 0 9px rgba(96, 165, 250, .9)); }
+
+/* Navbar: neon hover glow, 300ms, with a glowing underline and a visible active state */
+.nav-link, .nav-link-mobile {
+  position: relative; color: #e4e4e7; font-size: .875rem; font-weight: 500;
+  padding: .45rem .8rem; border-radius: .6rem;
+  transition: color .3s ease, background-color .3s ease, text-shadow .3s ease, box-shadow .3s ease;
+}
+.nav-link::after {
+  content: ''; position: absolute; left: .8rem; right: .8rem; bottom: .15rem; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, #8b5cf6, #3b82f6); box-shadow: 0 0 10px rgba(139, 92, 246, .9);
+  transform: scaleX(0); transform-origin: center; transition: transform .3s ease;
+}
+.nav-link:hover, .nav-link[aria-current='true'] {
+  color: #fff; background: rgba(139, 92, 246, .14);
+  text-shadow: 0 0 12px rgba(167, 139, 250, .95), 0 0 24px rgba(96, 165, 250, .6);
+  box-shadow: 0 0 16px rgba(139, 92, 246, .25);
+}
+.nav-link:hover::after, .nav-link[aria-current='true']::after { transform: scaleX(1); }
+.nav-link-mobile { display: block; padding: .75rem .8rem; font-size: 1rem; }
+.nav-link-mobile:hover, .nav-link-mobile[aria-current='true'] { color: #fff; background: rgba(139, 92, 246, .16); text-shadow: 0 0 12px rgba(167, 139, 250, .9); }
