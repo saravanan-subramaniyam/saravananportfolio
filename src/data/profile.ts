@@ -13,8 +13,8 @@ export const profile = {
   title: 'Software Test Engineer',
   subtitle: 'Java | Selenium | Automation Testing | API Testing',
   email: 'saravanansubramaniyam17@gmail.com',
-  linkedin: '', // full URL
-  github: '', // full URL, e.g. 'https://github.com/your-username'
+  linkedin: 'https://www.linkedin.com/in/saravanan-s-b9b90027aadd',
+  github: 'https://github.com/saravanan-subramaniyam',
   location: 'Coimbatore, Tamil Nadu, India',
   resumeFile: '/Saravanan_S_Resume.pdf', // put your PDF in /public with this name
 }
