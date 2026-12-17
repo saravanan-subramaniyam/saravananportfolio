@@ -32,7 +32,11 @@ export default function Navbar() {
         <ul className="hidden gap-8 md:flex">
           {navLinks.map((l) => (
             <li key={l.id}>
-              <a href={`#${l.id}`} aria-current={active === l.id ? 'true' : undefined} className="nav-link">{l.label}</a>
+              <a href={`#${l.id}`} aria-current={active === l.id ? 'true' : undefined} className={`px-5 py-2 rounded-full font-medium transition-all duration-300 ${
+  active === l.id
+    ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
+    : 'text-white hover:bg-blue-600 hover:text-white'
+}`}>{l.label}</a>
             </li>
           ))}
         </ul>
@@ -44,7 +48,11 @@ export default function Navbar() {
         <ul className="border-t border-line bg-ink/95 px-5 pb-4 md:hidden">
           {navLinks.map((l) => (
             <li key={l.id}>
-              <a href={`#${l.id}`} onClick={() => setOpen(false)} aria-current={active === l.id ? 'true' : undefined} className="nav-link-mobile">{l.label}</a>
+              <a href={`#${l.id}`} onClick={() => setOpen(false)} aria-current={active === l.id ? 'true' : undefined} className={`px-5 py-2 rounded-full font-medium transition-all duration-300 ${
+  active === l.id
+    ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
+    : 'text-white hover:bg-blue-600 hover:text-white'
+}`}>{l.label}</a>
             </li>
           ))}
         </ul>
